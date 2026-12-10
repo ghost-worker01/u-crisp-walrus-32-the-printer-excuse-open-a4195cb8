@@ -44,6 +44,9 @@ mkdirSync(outDir, { recursive: true });
 
 // Clear only the contents of the output directory, never the directory
 // itself (the grader hands /output as a mount point we cannot remove).
+// This must run before the write: a stale file from an earlier run
+// would otherwise survive into the submission, and the removal is
+// recursive so a directory left behind by a previous run is cleared too.
 for (const entry of readdirSync(outDir)) {
   rmSync(join(outDir, entry), { recursive: true, force: true });
 }
