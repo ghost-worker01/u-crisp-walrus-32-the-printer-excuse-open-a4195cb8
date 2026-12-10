@@ -51,4 +51,7 @@ for (const entry of readdirSync(outDir)) {
   rmSync(join(outDir, entry), { recursive: true, force: true });
 }
 
+// A single synchronous write: the process exits right after, so an async
+// write could be cut off before the bytes land. The trailing newline is
+// just the text-file terminator; the entry stays one line of 120 characters.
 writeFileSync(join(outDir, "entry.txt"), ENTRY + "\n", "utf8");
